@@ -1,0 +1,61 @@
+/* Site-wide theme and the firelit night scene. */
+.theme-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #b7ada3;background:transparent;color:#a52a32;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.theme-toggle:hover{background:#f2e8df;border-color:#a52a32}
+.theme-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.note-page-nav{margin-left:auto}
+@media(max-width:650px){.header-inner>.theme-toggle{order:2;margin-left:auto}.header-inner>.menu-button{order:3}.note-page-header .note-page-nav{margin-left:auto}.note-page-header .theme-toggle{margin-left:0}}
+
+html[data-theme="dark"]{color-scheme:dark;background:#141110;color:#f3e9dc}
+html[data-theme="dark"] body{background-color:#141110;background-image:linear-gradient(#f5d8ac08 1px,transparent 1px),linear-gradient(90deg,#f5d8ac08 1px,transparent 1px)}
+html[data-theme="dark"] .site-header{background:#181311f2}
+html[data-theme="dark"] .header-inner,html[data-theme="dark"] .nav,html[data-theme="dark"] .section-heading,html[data-theme="dark"] .about-band,html[data-theme="dark"] .contact-section,html[data-theme="dark"] .footer,html[data-theme="dark"] .case-heading,html[data-theme="dark"] .case-footer,html[data-theme="dark"] .note-next,html[data-theme="dark"] .experience-grid>div:nth-child(2){border-color:#55453c}
+html[data-theme="dark"] .wordmark,html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#f6ecdf}
+html[data-theme="dark"] .header-meta,html[data-theme="dark"] .header-meta span,html[data-theme="dark"] .section-heading p,html[data-theme="dark"] .index-strip strong,html[data-theme="dark"] .filter-bar>span,html[data-theme="dark"] .filter-bar small,html[data-theme="dark"] .experience-date,html[data-theme="dark"] .learning-list,html[data-theme="dark"] .case-figure figcaption,html[data-theme="dark"] .case-footer,html[data-theme="dark"] .note-page-nav span,html[data-theme="dark"] .note-next span{color:#b8a99b!important}
+html[data-theme="dark"] .hero p,html[data-theme="dark"] .about-grid p,html[data-theme="dark"] .contact-grid p,html[data-theme="dark"] .project-body>p,html[data-theme="dark"] .experience-expanded p,html[data-theme="dark"] .experience-company,html[data-theme="dark"] .skill-description,html[data-theme="dark"] .capability-grid p,html[data-theme="dark"] .case-heading p,html[data-theme="dark"] .case-block p,html[data-theme="dark"] .experience-detail{color:#d0c1b3}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .project-number,html[data-theme="dark"] .project-type,html[data-theme="dark"] .capability-grid article>span,html[data-theme="dark"] .case-num,html[data-theme="dark"] .case-facts span,html[data-theme="dark"] .wordmark span,html[data-theme="dark"] .learning-list b{color:#f18c70}
+html[data-theme="dark"] .nav a:hover,html[data-theme="dark"] .nav a.nav-current,html[data-theme="dark"] .nav a:focus-visible,html[data-theme="dark"] .secondary:hover{color:#ffae86;border-color:#e77759}
+html[data-theme="dark"] .secondary{border-color:#9e8a7b}
+html[data-theme="dark"] .primary,html[data-theme="dark"] .filter.active{background:#ae3b39;border-color:#ae3b39;color:#fff}
+html[data-theme="dark"] .primary:hover{background:#c64b41}
+html[data-theme="dark"] .about-band,html[data-theme="dark"] .contact-section,html[data-theme="dark"] .index-strip{background:#1c1715}
+html[data-theme="dark"] .index-strip,html[data-theme="dark"] .index-strip>span,html[data-theme="dark"] .filter-bar,html[data-theme="dark"] .project-grid>.project,html[data-theme="dark"] .project-grid>.project .project-links,html[data-theme="dark"] .project-body>.tags,html[data-theme="dark"] .skill-row,html[data-theme="dark"] .timeline-entry,html[data-theme="dark"] .capability-grid,html[data-theme="dark"] .capability-grid article,html[data-theme="dark"] .case-facts,html[data-theme="dark"] .case-facts>div,html[data-theme="dark"] .case-block,html[data-theme="dark"] .flow-steps .flow-part>span,html[data-theme="dark"] .case-figure button{border-color:#55453c}
+html[data-theme="dark"] .project-grid>.project,html[data-theme="dark"] .capability-grid article,html[data-theme="dark"] .preview-dialog{background:#211a18}
+html[data-theme="dark"] .project-grid>.project:hover,html[data-theme="dark"] .project-grid>.project.project-spotlight{border-color:#d66850;box-shadow:inset 4px 0 #d66850,0 12px 28px #0004}
+html[data-theme="dark"] .project-image,html[data-theme="dark"] .project-grid>.project .project-image,html[data-theme="dark"] .project-grid>.project:not(:first-child) .project-image img,html[data-theme="dark"] .case-figure button,html[data-theme="dark"] .case-study-page .case-figure img,html[data-theme="dark"] .case-study:not(#debtor-case-study) .case-figure img{background:#302724}
+html[data-theme="dark"] .tags span,html[data-theme="dark"] .filter,html[data-theme="dark"] .skill-row .tags span,html[data-theme="dark"] .flow-steps .flow-part>span,html[data-theme="dark"] .company-monogram{border-color:#6c5649;background:#2a211e;color:#ead8c8}
+html[data-theme="dark"] .filter:hover,html[data-theme="dark"] .skill-row .tags span:hover{background:#3b2922;border-color:#e77759;color:#fff0e3}
+html[data-theme="dark"] .timeline-entry:hover,html[data-theme="dark"] .skill-row:hover{background:#241c19}
+html[data-theme="dark"] .timeline:before{background:#60483b}
+html[data-theme="dark"] .timeline:after,html[data-theme="dark"] .reading-progress{background:#ed825e}
+html[data-theme="dark"] .timeline-marker{background:#211a18;border-color:#ed825e}
+html[data-theme="dark"] .experience-toggle,html[data-theme="dark"] .skill-row svg{color:#ee8969}
+html[data-theme="dark"] .project-links a,html[data-theme="dark"] .experience-links a,html[data-theme="dark"] .contact-links a,html[data-theme="dark"] .case-heading>a,html[data-theme="dark"] .case-footer>a,html[data-theme="dark"] .note-page-nav a,html[data-theme="dark"] .note-next a,html[data-theme="dark"] .surprise-button{color:#ff9b7e}
+html[data-theme="dark"] .contact-form input,html[data-theme="dark"] .contact-form textarea{background:#241c19;border-color:#776255;color:#f6ecdf}
+html[data-theme="dark"] .contact-form input::placeholder,html[data-theme="dark"] .contact-form textarea::placeholder{color:#b8a99b}
+html[data-theme="dark"] .preview-header,html[data-theme="dark"] .preview-header button{border-color:#6c5649}
+html[data-theme="dark"] .preview-dialog>img{background:#302724}
+html[data-theme="dark"] .theme-toggle{border-color:#795d4a;color:#ffb36d;background:#291e19}
+html[data-theme="dark"] .theme-toggle:hover{background:#3b2920;border-color:#ffb36d}
+html[data-theme="dark"] .nav.open{background:#181311}
+
+/* Warm light spreads beyond the SVG into the surrounding hero surface. */
+html[data-theme="dark"] .hero{position:relative;isolation:isolate}
+html[data-theme="dark"] .hero:before{content:"";position:absolute;z-index:-1;right:-10%;top:-13%;width:69%;height:126%;pointer-events:none;background:radial-gradient(ellipse at 62% 51%,#e56b2e2e 0%,#ab43221b 24%,#8d351012 48%,transparent 72%);filter:blur(18px);animation:firelight-breathe 3.8s ease-in-out infinite}
+html[data-theme="dark"] .campfire-art:before{content:"";position:absolute;z-index:-1;inset:7% -17% 0;pointer-events:none;background:radial-gradient(ellipse at 50% 56%,#ffb54778 0%,#f2782c48 25%,#bc442126 53%,transparent 72%);filter:blur(24px);animation:firelight-breathe 3.1s ease-in-out infinite reverse}
+html[data-theme="dark"] .fire-glow{opacity:1;filter:drop-shadow(0 0 25px #f58a3680)}
+@keyframes firelight-breathe{0%,100%{opacity:.78;transform:scale(.98)}45%{opacity:1;transform:scale(1.04)}73%{opacity:.86;transform:scale(1.01)}}
+@media(max-width:650px){html[data-theme="dark"] .hero:before{top:36%;right:-20%;width:135%;height:72%;background:radial-gradient(ellipse at 50% 66%,#df66262a 0%,#9e38161a 42%,transparent 72%)}}
+@media(prefers-reduced-motion:reduce){html[data-theme="dark"] .hero:before,html[data-theme="dark"] .campfire-art:before{animation:none}}
+
+/* Keep the animated firelight inside the page width. */
+html[data-theme="dark"] .hero{overflow:clip}
+
+/* An extinguished campfire by day, a lit fire at night. */
+.smoke-wisp{opacity:.75;transform-box:fill-box;transform-origin:50% 100%;animation:smoke-rise 4.8s ease-in-out infinite}.smoke-wisp-center{animation-delay:-1.7s;animation-duration:5.3s}.smoke-wisp-right{animation-delay:-3s;animation-duration:4.4s}@keyframes smoke-rise{0%,100%{opacity:.52;transform:translate(0,5px) scaleX(.94)}34%{opacity:.82;transform:translate(6px,-5px) scaleX(1.1)}68%{opacity:.63;transform:translate(-5px,-13px) scaleX(.98)}}@media(prefers-reduced-motion:reduce){.smoke-wisp{animation:none;opacity:.72}}
+
+/* Fade the two campfire scenes and the surrounding page together. */
+.fire-back,.fire-front,.coal-layer,.smoke-layer{transition:opacity .85s ease}.fire-back,.fire-front,.coal-layer{opacity:0}.smoke-layer{opacity:1}.ember-crack{stroke-opacity:0;transition:stroke-opacity .85s ease}html[data-theme="dark"] .fire-back,html[data-theme="dark"] .fire-front,html[data-theme="dark"] .coal-layer{opacity:1}html[data-theme="dark"] .smoke-layer{opacity:0}html[data-theme="dark"] .ember-crack{stroke-opacity:1}
+html,body,.site-header,.nav,.about-band,.contact-section,.index-strip,.project-grid>.project,.capability-grid article,.timeline-entry,.skill-row,.tags span,.filter,.company-monogram,.contact-form input,.contact-form textarea,.preview-dialog,.flow-steps .flow-part>span{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
+h1,h2,h3,.hero p,.about-grid p,.contact-grid p,.project-body>p,.experience-expanded p,.skill-description,.case-heading p,.case-block p,.eyebrow,.project-number,.project-type,.header-meta,.section-heading p,.index-strip strong,.filter-bar>span,.filter-bar small{transition:color .6s ease}
+.hero{position:relative;isolation:isolate;overflow:clip}.hero:before,.campfire-art:before{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s ease}.hero:before{right:-10%;top:-13%;width:69%;height:126%;background:radial-gradient(ellipse at 62% 51%,#e56b2e2e 0%,#ab43221b 24%,#8d351012 48%,transparent 72%);filter:blur(18px)}.campfire-art:before{inset:7% -17% 0;background:radial-gradient(ellipse at 50% 56%,#ffb54778 0%,#f2782c48 25%,#bc442126 53%,transparent 72%);filter:blur(24px)}html[data-theme="dark"] .hero:before,html[data-theme="dark"] .campfire-art:before{opacity:1}@keyframes firelight-breathe{0%,100%{transform:scale(.98)}45%{transform:scale(1.04)}73%{transform:scale(1.01)}}
+@media(prefers-reduced-motion:reduce){.fire-back,.fire-front,.coal-layer,.smoke-layer,.ember-crack,html,body,.site-header,.nav,.about-band,.contact-section,.index-strip,.project-grid>.project,.capability-grid article,.timeline-entry,.skill-row,.tags span,.filter,.company-monogram,.contact-form input,.contact-form textarea,.preview-dialog,.flow-steps .flow-part>span,h1,h2,h3,.hero p,.about-grid p,.contact-grid p,.project-body>p,.experience-expanded p,.skill-description,.case-heading p,.case-block p,.eyebrow,.project-number,.project-type,.header-meta,.section-heading p,.index-strip strong,.filter-bar>span,.filter-bar small,.hero:before,.campfire-art:before{transition:none}}

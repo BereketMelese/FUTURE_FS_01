@@ -1,49 +1,7 @@
 const projects = [
-  {
-    id: 1,
-    title: "Smart Expense Tracker",
-    description:
-      "A web application that helps users track their expenses and manage their budget effectively.",
-    technologies: ["React", "Django", "Express", "MongoDB", "Typescript"],
-    image: "/images/Smart.png",
-    type: "Financial",
-  },
-  {
-    id: 2,
-    title: "Swoly - Fitness App",
-    description:
-      "A mobile app that provides personalized workout plans and tracks fitness progress.",
-    technologies: ["React", "Firebase", "Redux", "Typescript"],
-    image: "/images/swoly.png",
-    type: "Fitness",
-  },
-  {
-    id: 3,
-    title: "Foodies",
-    description:
-      "A social platform for food enthusiasts to share recipes, reviews, and connect with other food lovers.",
-    technologies: ["Next", "Node.js", "Express", "MongoDB", "Typescript"],
-    image: "/images/Foodies.png",
-    type: "Social",
-  },
-  {
-    id: 4,
-    title: "Bloom",
-    description:
-      "A social networking platform that connects people with similar interests and promotes meaningful interactions.",
-    technologies: ["React", "Django", "Express", "MongoDB", "Typescript"],
-    image: "/images/Bloom.png",
-    type: "Social",
-  },
-  {
-    id: 5,
-    title: "E-commerce Store",
-    description:
-      "An online store that offers a wide range of products with a seamless shopping experience.",
-    technologies: ["React", "Node.js", "Express", "MongoDB", "Typescript"],
-    image: "/images/Ecom.png",
-    type: "E-commerce",
-  },
+  { id: 4, title: "Debtor Bot", description: "An Amharic-first Telegram bot and digital credit book for Ethiopian shops, with reminders, CSV backup, and a Telegram Mini App.", technologies: ["Python", "SQLite", "Telegram"], type: "Bot", image: "/images/debtor-bot.jpg", source: "https://github.com/BereketMelese/debtor-bot" },
+  { id: 3, title: "Bloom", description: "A social productivity app for sharing goals and reflections, following others, and receiving real-time notifications.", technologies: ["React", "Express", "MongoDB", "Socket.IO"], type: "Full stack", image: "/images/bloom.webp", source: "https://github.com/BereketMelese/Bloom" },
+  { id: 2, title: "GoCart", description: "An open source ecommerce storefront with responsive shopping pages and reusable UI components.", technologies: ["Next.js", "Tailwind CSS"], type: "Ecommerce", image: "/images/gocart.webp", source: "https://github.com/BereketMelese/GoCart", live: "https://go-cart-nine.vercel.app" },
+  { id: 5, title: "Ecommerce Project", description: "A storefront with product search, cart, delivery and payment flows, backed by a frontend test suite.", technologies: ["React", "Vite", "React Router", "Vitest"], type: "Ecommerce", image: "/images/ecommerce-project.webp", source: "https://github.com/BereketMelese/ecommerce-project" },
 ];
-
 export default projects;
