@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Smoke from './Smoke';
 
 // Shift the upper control points while leaving the base attached to the wood.
 function flameFrame(path, phase) {
@@ -51,7 +52,8 @@ function Log({ x, y, angle, length, r, end }) {
 export default function Campfire() {
   return (
     <div className="campfire-art">
-      <svg viewBox="0 0 420 430" role="img" aria-labelledby="campfire-title campfire-description">
+      <Smoke />
+      <svg viewBox="58 80 304 304" role="img" aria-labelledby="campfire-title campfire-description">
         <title id="campfire-title">Animated editorial campfire</title>
         <desc id="campfire-description">Three charred logs release soft smoke in light mode and burn with animated flames in dark mode.</desc>
         <defs>
@@ -63,19 +65,52 @@ export default function Campfire() {
           <linearGradient id="char"><stop offset=".12" stopColor="#140d0a" stopOpacity="0" /><stop offset=".4" stopColor="#140d0a" stopOpacity=".85" /><stop offset=".62" stopColor="#140d0a" stopOpacity=".85" /><stop offset=".9" stopColor="#140d0a" stopOpacity="0" /></linearGradient>
           <radialGradient id="wood-end"><stop stopColor="#e8bd83" /><stop offset=".65" stopColor="#c9925a" /><stop offset="1" stopColor="#8c5a34" /></radialGradient>
           <radialGradient id="coal-glow"><stop stopColor="#ffb347" /><stop offset=".45" stopColor="#e4571f" stopOpacity=".8" /><stop offset="1" stopColor="#b8322d" stopOpacity="0" /></radialGradient>
-          <linearGradient id="smoke-fill" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="125"><stop stopColor="#77716d" stopOpacity=".65" /><stop offset=".48" stopColor="#938c86" stopOpacity=".52" /><stop offset="1" stopColor="#b5ada6" stopOpacity=".08" /></linearGradient>
-          <filter id="smoke-soften" x="-40%" y="-20%" width="180%" height="150%"><feGaussianBlur stdDeviation="2.6" /></filter>
+          <linearGradient id="smoke-fill" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="115">
+            <stop stopColor="#655e58" stopOpacity=".4" />
+            <stop offset=".4" stopColor="#8b827a" stopOpacity=".3" />
+            <stop offset=".78" stopColor="#aaa198" stopOpacity=".15" />
+            <stop offset="1" stopColor="#b9b1a9" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="smoke-thread" gradientUnits="userSpaceOnUse" x1="0" y1="325" x2="0" y2="110">
+            <stop stopColor="#716963" stopOpacity=".33" />
+            <stop offset=".62" stopColor="#9f958b" stopOpacity=".24" />
+            <stop offset="1" stopColor="#b5aca3" stopOpacity="0" />
+          </linearGradient>
+          <filter id="smoke-flow" x="-65%" y="-30%" width="230%" height="170%">
+            <feTurbulence type="fractalNoise" baseFrequency=".016 .028" numOctaves="2" seed="8" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" result="flow" />
+            <feGaussianBlur in="flow" stdDeviation="2.8" />
+          </filter>
+          <filter id="smoke-thread-soft" x="-65%" y="-30%" width="230%" height="170%">
+            <feTurbulence type="fractalNoise" baseFrequency=".02 .035" numOctaves="2" seed="11" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" result="flow" />
+            <feGaussianBlur in="flow" stdDeviation="1.7" />
+          </filter>
+          <filter id="smoke-haze" x="-75%" y="-40%" width="250%" height="190%">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
         </defs>
-        <g className="smoke-layer">
-        <g className="smoke-wisp smoke-wisp-left" fill="url(#smoke-fill)" filter="url(#smoke-soften)">
-          <path d="M184 328C170 311 177 294 169 275C158 250 178 233 168 210C159 188 168 170 174 151C171 178 190 187 187 210C184 230 196 247 189 270C183 291 197 310 200 328Z" />
-        </g>
-        <g className="smoke-wisp smoke-wisp-center" fill="url(#smoke-fill)" filter="url(#smoke-soften)">
-          <path d="M204 329C189 307 206 288 195 267C182 241 206 224 197 199C189 176 207 155 204 131C225 151 216 177 228 199C240 222 217 241 230 263C244 288 219 310 229 329Z" />
-        </g>
-        <g className="smoke-wisp smoke-wisp-right" fill="url(#smoke-fill)" filter="url(#smoke-soften)">
-          <path d="M228 329C242 311 232 293 243 274C257 252 239 233 251 213C263 193 252 174 260 155C259 179 278 190 268 211C259 232 276 248 264 271C254 293 262 310 252 329Z" />
-        </g>
+        <g className="smoke-layer" aria-hidden="true">
+          <g className="smoke-haze" fill="url(#smoke-fill)" filter="url(#smoke-haze)">
+            <path d="M151 326C141 297 140 276 149 257C158 235 146 214 152 191C160 166 177 157 178 137C185 165 174 184 182 207C190 230 181 250 190 270C199 294 206 309 205 329Z" />
+            <path d="M187 332C175 307 178 287 187 267C199 242 184 222 191 200C198 175 220 163 217 138C232 163 219 184 228 207C241 231 223 256 237 278C247 300 247 316 241 333Z" />
+            <path d="M223 329C215 307 225 286 233 270C243 249 230 229 240 211C254 189 259 171 256 153C273 177 271 195 267 216C263 239 279 258 265 282C253 302 265 316 264 330Z" />
+          </g>
+          <g className="smoke-wisp smoke-wisp-left" fill="url(#smoke-fill)" filter="url(#smoke-flow)">
+            <path d="M179 328C168 308 174 288 165 269C155 246 166 231 161 210C155 190 164 178 163 156C175 178 174 192 177 210C181 233 188 247 184 269C180 291 197 307 198 328Z" />
+          </g>
+          <g className="smoke-wisp smoke-wisp-center" fill="url(#smoke-fill)" filter="url(#smoke-flow)">
+            <path d="M201 331C186 310 197 291 190 269C182 247 192 228 187 207C182 186 196 167 195 144C210 162 211 181 210 203C208 227 221 243 217 266C213 290 231 309 226 331Z" />
+          </g>
+          <g className="smoke-wisp smoke-wisp-right" fill="url(#smoke-fill)" filter="url(#smoke-flow)">
+            <path d="M225 329C217 305 232 291 235 272C241 250 232 232 243 214C256 193 253 176 257 154C268 177 269 196 263 215C256 239 271 257 264 277C258 299 265 313 256 329Z" />
+          </g>
+          <g className="smoke-thread smoke-thread-left" fill="none" stroke="url(#smoke-thread)" strokeWidth="7" strokeLinecap="round" filter="url(#smoke-thread-soft)">
+            <path d="M181 313C174 285 186 269 173 247C161 225 178 211 170 188C165 170 177 154 174 134" />
+          </g>
+          <g className="smoke-thread smoke-thread-right" fill="none" stroke="url(#smoke-thread)" strokeWidth="6" strokeLinecap="round" filter="url(#smoke-thread-soft)">
+            <path d="M242 312C252 289 239 268 253 250C268 227 250 209 263 189C272 174 260 152 266 135" />
+          </g>
         </g>
         <g className="fire-back">
         <circle className="fire-glow" cx="210" cy="215" r="190" fill="url(#campfire-glow)" />

@@ -5,6 +5,7 @@ import projects from './data/projects';
 import ThemeToggle from './ThemeToggle';
 import './index.css';
 import './dark.css';
+import './polish.css';
 
 export default function FieldNotePage() {
   const slug = window.location.pathname.split('/').filter(Boolean).at(-1);
